@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Vesna Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+
+  <div class="admin-wrap">
+
+    <!-- Login -->
+    <section class="admin-card" id="admin-login">
+      <p class="admin-brand"><span class="logo__v">V</span>ESNA</p>
+      <h1 class="admin-title">Events Admin</h1>
+      <p class="admin-sub">Sign in to manage classes and events.</p>
+
+      <form id="login-form" class="admin-form">
+        <label class="admin-field">
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="username" />
+        </label>
+        <label class="admin-field">
+          <span>Password</span>
+          <input type="password" name="password" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="admin-btn admin-btn--primary">Sign In</button>
+      </form>
+
+      <p id="config-warning" class="admin-config-warn" hidden>
+        Add your Supabase URL and anon key in <code>js/supabase-config.js</code>
+      </p>
+    </section>
+
+    <!-- Panel -->
+    <section id="admin-panel" hidden>
+      <header class="admin-header">
+        <div>
+          <p class="admin-brand admin-brand--sm"><span class="logo__v">V</span>ESNA</p>
+          <h1 class="admin-title">Events</h1>
+        </div>
+        <div class="admin-header__actions">
+          <a href="index.html#schedule" class="admin-btn admin-btn--ghost">View Calendar</a>
+          <button type="button" id="admin-logout" class="admin-btn admin-btn--ghost">Log Out</button>
+        </div>
+      </header>
+
+      <div id="admin-alert" class="admin-alert" hidden role="alert"></div>
+
+      <div class="admin-grid">
+
+        <form id="event-form" class="admin-card admin-form-card">
+          <h2 id="form-title" class="admin-section-title">New Event</h2>
+
+          <label class="admin-field">
+            <span>Title *</span>
+            <input type="text" name="title" required placeholder="Morning Yoga" />
+          </label>
+
+          <label class="admin-field">
+            <span>Description</span>
+            <textarea name="description" rows="3" placeholder="What to expect…"></textarea>
+          </label>
+
+          <div class="admin-field-row">
+            <label class="admin-field">
+              <span>Start *</span>
+              <input type="datetime-local" name="starts_at" required />
+            </label>
+            <label class="admin-field">
+              <span>End</span>
+              <input type="datetime-local" name="ends_at" />
+            </label>
+          </div>
+
+          <div class="admin-field-row">
+            <label class="admin-field">
+              <span>Category</span>
+              <input type="text" name="category" list="category-suggestions" placeholder="Type or pick: Yoga, Workshop…" />
+              <datalist id="category-suggestions">
+                <option value="Yoga"></option>
+                <option value="Class"></option>
+                <option value="Workshop"></option>
+                <option value="Social"></option>
+                <option value="Meditation"></option>
+                <option value="Bonfire"></option>
+                <option value="Therapy"></option>
+              </datalist>
+            </label>
+            <label class="admin-field">
+              <span>Location</span>
+              <input type="text" name="location" placeholder="Studio" />
+            </label>
+          </div>
+
+          <label class="admin-field">
+            <span>Google Form URL</span>
+            <input type="url" name="google_form_url" placeholder="https://docs.google.com/forms/…" />
+          </label>
+
+          <label class="admin-check">
+            <input type="checkbox" name="published" checked />
+            <span>Published (visible on website)</span>
+          </label>
+
+          <div class="admin-form-actions">
+            <button type="submit" id="event-submit" class="admin-btn admin-btn--primary">Create Event</button>
+            <button type="button" id="event-cancel" class="admin-btn admin-btn--ghost" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="admin-list-wrap">
+          <h2 class="admin-section-title">All Events</h2>
+          <div id="events-list" class="admin-events-list"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
