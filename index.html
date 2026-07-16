@@ -268,7 +268,7 @@
           <p class="sec-eyebrow reveal">What's On</p>
           <h2 class="sec-title reveal" id="schedule-title">Classes &amp;<br /><em>Events</em></h2>
           <p class="sec-desc reveal">
-            Tap a highlighted day to see what's happening at Vesna.
+            Tap a highlighted day, choose an event, and register with your name and phone.
           </p>
         </header>
 
@@ -511,15 +511,96 @@
     </section>
   </main>
 
-  <!-- Event detail modal -->
+  <!-- Event detail / registration modal -->
   <div class="cal-modal" id="cal-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
     <div class="cal-modal__backdrop" id="cal-modal-backdrop"></div>
     <div class="cal-modal__panel" id="cal-modal-panel">
       <header class="cal-modal__head">
-        <h3 class="cal-modal__title" id="cal-modal-title"></h3>
+        <div class="cal-modal__head-text">
+          <button type="button" class="cal-modal__back" id="cal-modal-back" hidden aria-label="Back to events">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Back</span>
+          </button>
+          <h3 class="cal-modal__title" id="cal-modal-title"></h3>
+        </div>
         <button type="button" class="cal-modal__close" id="cal-modal-close" aria-label="Close">&times;</button>
       </header>
+
       <div class="cal-modal__body" id="cal-modal-list"></div>
+
+      <div class="cal-modal__body cal-register" id="cal-register" hidden>
+        <div class="cal-register__event" id="cal-register-event" aria-live="polite"></div>
+
+        <form class="reg-form" id="reg-form" novalidate>
+          <!-- Honeypot — leave empty (bots fill this) -->
+          <div class="reg-form__honey" aria-hidden="true">
+            <label>Website<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Full name <abbr title="required">*</abbr></span>
+            <input
+              type="text"
+              name="name"
+              id="reg-name"
+              required
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Your name"
+              enterkeyhint="next"
+            />
+            <span class="reg-field__error" id="reg-name-error" role="alert"></span>
+          </label>
+
+          <label class="reg-field">
+            <span class="reg-field__label">Phone number <abbr title="required">*</abbr></span>
+            <input
+              type="tel"
+              name="phone"
+              id="reg-phone"
+              required
+              maxlength="16"
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="+84 799 409 293"
+              enterkeyhint="done"
+              pattern="^\+?[1-9][0-9\s]{6,14}$"
+              title="Use an international phone number, e.g. +84 799 409 293"
+            />
+            <span class="reg-field__hint">Digits only, with country code (e.g. +84…)</span>
+            <span class="reg-field__error" id="reg-phone-error" role="alert"></span>
+          </label>
+
+          <label class="reg-consent">
+            <input type="checkbox" name="consent" id="reg-consent" required />
+            <span>
+              I agree that Vesna may use my <strong>name</strong> and <strong>phone number</strong>
+              only to contact me about this registration.
+              <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>
+            </span>
+          </label>
+          <span class="reg-field__error" id="reg-consent-error" role="alert"></span>
+
+          <p class="reg-form__note">
+            Your details are sent securely to Vesna’s team and are not published on this website.
+          </p>
+
+          <button type="submit" class="btn btn--outline reg-form__submit" id="reg-submit">
+            <span class="reg-form__submit-label">Send registration</span>
+          </button>
+
+          <p class="reg-form__status" id="reg-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <div class="reg-success" id="reg-success" hidden>
+          <div class="reg-success__icon" aria-hidden="true">✓</div>
+          <h4 class="reg-success__title">Registration sent</h4>
+          <p class="reg-success__text">
+            Thank you. Vesna will contact you by phone to confirm your place.
+          </p>
+          <button type="button" class="btn btn--outline reg-success__done" id="reg-done">Done</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -539,6 +620,7 @@
         <a href="#contact">Contact</a>
         <a href="https://www.instagram.com/vesna_hoian" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.facebook.com/share/14bz4BK9uTe/" target="_blank" rel="noopener">Facebook</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
       <p class="footer__copy">&copy; <span id="year"></span> Vesna Wellness · All rights reserved</p>
     </div>
